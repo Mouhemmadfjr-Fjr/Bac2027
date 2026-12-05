@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Write deployed site version
+        run: printf '{"version":"%s"}\n' "$GITHUB_SHA" > version.json
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Generate files manifest on every push
